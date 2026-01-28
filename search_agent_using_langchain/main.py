@@ -1,6 +1,7 @@
 # internal imports
 from asyncio import tools
 from dotenv import load_dotenv
+from pydantic import BaseModel, Field
 import os
 # extnernal imports
 from langchain.agents import create_agent
@@ -8,10 +9,20 @@ from langchain.tools import tool # tool can be used to transform a regular py fu
 from langchain_core.messages import HumanMessage
 from langchain_google_genai import ChatGoogleGenerativeAI
 
+from pydantic import Field
 from tavily import TavilyClient
 load_dotenv()
 
 tavily = TavilyClient(api_key=os.environ.get("TAVILY_API_KEY"))
+
+class source_info(BaseModel):
+    """Schema for source information."""
+    url: str = Field(description= "The URL of the source of the information.")
+
+class agent_response(BaseModel):
+    """Schema for the agent's response with response and sources."""
+    answer: str = Field(description="The answer to the user's question.")
+    sources: list[source_info] = Field(description="A list of sources used to generate the answer.")
 
 def search_tool(query: str) -> str:
     """A tool to search fo any type of information except weather. do not use this"""
@@ -40,11 +51,12 @@ agent = create_agent(
     model=llm,
     tools=tool,
     name="WeatherSearchAgent",
+    response_format=agent_response,
 )
 
 def main():
-    user_query = "What's the weather like in Tokyo?"
-    # user_query = "Tell me a joke about computers."
+    # user_query = "What's the weather like in Tokyo?"
+    user_query = "Tell me a joke about computers."
     # the above invocation will not call the tool, should not call it
     response = agent.invoke(
         {
@@ -59,6 +71,7 @@ def main():
     #print(response.content) will get the actual text response from the agent
     print(response['messages'][-1].content)
     # -1 index gets the last message in the list of messages
+
 
 if __name__ == "__main__":
     main()

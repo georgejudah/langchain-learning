@@ -2,6 +2,8 @@
 import os
 
 from dotenv import load_dotenv
+# for converting the response into pydantic structured output
+from pydantic import BaseModel, Field
 
 # external imports
 from langchain_core.prompts import PromptTemplate
@@ -11,7 +13,6 @@ from langchain_groq import ChatGroq
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import JsonOutputParser
 import json
-
 
 def main() -> None:
     print("Hello from langchain-course!")
