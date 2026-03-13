@@ -1,5 +1,5 @@
 It's core pillars support
-- Controllability
+- Controllability - we maintain the flow as developers, we also have LLM to make decisions inside the flow(flexible)(express control flows as graph)
 - Persistence
 - Human in loop
 - Streaming
@@ -7,3 +7,38 @@ It's core pillars support
 Langraph also
 - Works with out without Langchain
 - integrates with langsmith
+
+
+
+Important concepts
+- Graph
+-- Helps us represent relationship. It consists of nodes and edges.
+-- They are super versatile.
+-- Lots of algorithm using graph that can help solve problems
+
+- State Machine
+-- is a modal of computation where it consists of states and transition between the states
+-- State machines can be represented as nodes and graphs. The transitions are the edges
+
+
+Flow Engineering
+-- Structured process which guides the AI in a well defined sequence of steps to improve the output.
+-- Mimic human development processe
+-- We give the LLM the blueprint to follow
+-- 60% flow Engineering, 35% fine tuning, 5% prompt Engineering
+
+
+Nodes in Langraph
+-- Nodes, edges and conditional edges
+-- Start node(first node), end node(last node) - no operation
+-- State is just a dictionary that is going to have the information for us to keep track of graph. it can very simple for example chat history.
+-- We can persist the state, if you want to stop at some point and continue from the same point, we can do it with persistence.
+-- Nodes are going to get the latest state, it's going to update the state - they keys.
+-- So every node is going to update the state. The conditional edges are going to rely on the state.
+
+Cyclic Graphs
+-- Super hard in Langchain
+
+Human-in-loop
+
+Persistence
