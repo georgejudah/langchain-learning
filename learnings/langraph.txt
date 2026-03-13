@@ -1,0 +1,9 @@
+It's core pillars support
+- Controllability
+- Persistence
+- Human in loop
+- Streaming
+
+Langraph also
+- Works with out without Langchain
+- integrates with langsmith

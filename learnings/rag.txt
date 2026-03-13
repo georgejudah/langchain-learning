@@ -1,0 +1,36 @@
+A vector is a collection of numerical values that represent the characteristics or features of multi-dimensional objects such as words, images, etc.
+
+An embedding is a technique for representing complex data, such as images, text, or audio, as numerical vectors.
+
+
+A vector database is a type of database that stores and manages unstructured data, such as text, images, or audio, in high-dimensional vectors, to make it easy to find and retrieve similar objects quickly at scale in production.
+Data -> vector embeddings and stored in the vector DB
+
+
+These models are used to convert text into vector embeddings - we all know this but the thing I learnt is that,
+what's a good embedding model ? In a good embedding model, the vectors representing
+the semantically related sentences will be close together in the vector embeddings.
+
+
+RAG is simple as this,
+user asks a query,
+and this is what happens - we find similar chunks of data of what the user has asked
+(by searching for the vector similar to the query) and tells the LLM 'this is what I'd like to know'
+and here is some information that is going to help you answer me. Please use this information
+and answer my question.
+
+So prompt would be = Query(what did John ask) + the context = giving rise to meaningful answer
+
+
+WHY is RAG not dead
+- reduce noise
+- improve precision of answer
+- more important in the regulated environment
+
+Batch indexing
+-- It is super important to have the batches to have
+
+embeddings is a one way function, you cannot reverse engineer and get the text from the vector, it is just not possible.
+
+
+Good read - https://medium.com/@EjiroOnose/vector-database-what-is-it-and-why-you-should-know-it-ae7e7dca82a4
